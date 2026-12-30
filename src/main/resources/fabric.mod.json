@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "shulkermanifest",
+  "version": "1.0.0",
+  "name": "ShulkerManifest",
+  "environment": "client",
+  "authors": [
+    "PlutoClient"
+  ],
+  "license": "MIT",
+  "description": "Turn a Minecraft material list into exact shulker slot assignments and trips. Read Litematica-style text, change stack sizes and save packing progress in game.",
+  "contact": {
+    "sources": "https://github.com/PlutoClient/ShulkerManifest",
+    "issues": "https://github.com/PlutoClient/ShulkerManifest/issues"
+  },
+  "entrypoints": {
+    "client": [
+      "dev.plutoclient.shulkermanifest.Client"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "fabric-api": ">=0.116.5",
+    "minecraft": "1.21.1",
+    "java": ">=21"
+  }
+}

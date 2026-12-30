@@ -1,36 +1,44 @@
-# ShulkerManifest
+# ShulkerManifest · Fabric
 
-Turn a Minecraft material list into exact shulker slot assignments and trips. Read Litematica-style text, change stack sizes and save packing progress offline.
+**[Download ShulkerManifest-1.0.0+mc1.21.1.jar](https://github.com/PlutoClient/ShulkerManifest/raw/refs/heads/main/downloads/ShulkerManifest-1.0.0+mc1.21.1.jar)** · [Report a bug](https://github.com/PlutoClient/ShulkerManifest/issues) · [Original browser edition](BROWSER.md)
 
-**[Download the ZIP](https://github.com/PlutoClient/ShulkerManifest/archive/refs/heads/main.zip)** · [Report a problem](https://github.com/PlutoClient/ShulkerManifest/issues)
+Client-side mod for **Minecraft Java Edition 1.21.1**, Java 21. Install [Fabric Loader](https://fabricmc.net/use/installer/) 0.16.14 or newer, then place this JAR and [Fabric API 0.116.5 for 1.21.1](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.116.5+1.21.1/fabric-api-0.116.5+1.21.1.jar) in your instance's `mods` directory. Launch the Fabric profile. No installation on the server is needed.
 
-Extract the entire folder, then open **index.html** in a current desktop Chrome, Edge or Firefox. Keep **engine.js** beside it. The demo loads automatically. No server, game installation, sign-in or network connection is required. This is a companion tool, so it stays outside your mods folder.
+In a world, type **`/shulkermanifest`** in chat or assign **Open ShulkerManifest** in Options → Controls → Key Binds → Miscellaneous. The shortcut starts unbound. The slash command is registered on the client. Use the wheel or arrow buttons to scroll. **Folder** opens the local `shulkermanifest/` directory under the instance root, where exports are written with unique filenames.
 
-## From material list to labelled boxes
+![ShulkerManifest screen in Minecraft Java 1.21.1](preview.png)
 
-Paste an English Litematica-style pipe table or import single-line CSV/TSV records. A two-column list without headers is interpreted as item and total. You can also specify headers as in the demo.
+## Using the mod
+
+Convert a build list to shulker slots, include supplies in your main inventory and mark boxes as packed.
+
+1. Drop an English Litematica-style material list (pipe table), TXT, TSV or CSV on the open screen. Or type `Stone,1729,64` and click **Add**. Reusing a material name replaces that row. A single number sets boxes per trip, from 1 to 36.
+2. **Mode** cycles shortfall (missing minus available), missing and total. **Inventory** recounts available supplies by exact localized item name or registry ID using the player's 36 main slots. Use a single naming style per item. This ignores nested items, equipment and component differences.
+3. Click any row in a box to toggle its packed state. **Save plan** writes a native TXT checklist. Drop it to resume. **Slots CSV** exports one row per slot. Save before rebuilding, recounting, changing modes or importing, as those actions reset checks.
 
 ```csv
 Item,Total,Missing,Available,Stack
-Stone,4020,2000,272,64
-Oak Sign,31,31,0,16
-Water Bucket,3,2,0,1
+Stone,4200,4050,200,64
+Oak Sign,97,97,15,16
+Water Bucket,4,4,0,1
 ```
 
-Choose the whole build, unplaced blocks, or the shortfall after available inventory. **Build manifest** fills 27 slots per box in list order. Consecutive equal stacks appear as ranges. CSV expands every slot. Check a box to mark it packed, save JSON, then re-import that JSON to continue.
+Stack defaults to 64. Set it explicitly for nonstandard materials. Use plain material lists, not binary .litematic files or browser JSON. One line per unique item, at most 500 names and 1,000 boxes. The planner never moves items.
 
-The default stack limit is 64. Set the Stack column for exceptions. Item names are plain labels, so give different component variants distinct names. No recipe expansion, nested shulkers or direct binary .litematic reading. Input is limited to 500 distinct items and 1,000 boxes. In-memory progress clears when you close the page unless you export it.
+## Verification and development
 
-[Background on Litematica material exports](https://github.com/maruohon/litematica/issues/305)
+SHA-256 of the prebuilt mod:
 
-## Development
+```text
+b3fc639cda0133b5d5496940ee004e959d1692e3b5482fedbd6d60ea38d082e9
+```
 
-The calculations live in `engine.js`. The page contains the interface and local export logic. Run the tests with Node.js 22 or newer from the extracted folder.
+The published JAR was compiled with Java 21 and remapped from Yarn names to Fabric intermediary with Tiny Remapper. The repository also includes a Loom build for development. With JDK 21 and Gradle 8.12, run `gradle build` for the remapped JAR under `build/libs` and `gradle runClient` for a development client. Use the regular JAR, not the sources archive.
 
+Run the Java checks independently from the repository root with a JDK:
 ```sh
-node --test test.cjs
+javac -encoding UTF-8 -d build/checks src/main/java/dev/plutoclient/shulkermanifest/Core.java src/test/java/dev/plutoclient/shulkermanifest/Checks.java
+java -ea -cp build/checks dev.plutoclient.shulkermanifest.Checks
 ```
 
-When reporting a bug, include your browser, the steps and a small synthetic example. Keep private world data and third-party assets out of issues. Pull requests with a regression test are welcome.
-
-MIT licensed. Independent project, unaffiliated with Mojang or Microsoft.
+This independent community mod is MIT licensed. It is not affiliated with Mojang or Microsoft. Keep private world data and third-party assets out of bug reports.
